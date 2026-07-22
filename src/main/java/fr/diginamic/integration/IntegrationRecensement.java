@@ -1,8 +1,5 @@
 package fr.diginamic.integration;
 
-import fr.diginamic.dao.DepartementDAO;
-import fr.diginamic.dao.RegionDAO;
-import fr.diginamic.dao.VilleDAO;
 import fr.diginamic.entites.Departement;
 import fr.diginamic.entites.Region;
 import fr.diginamic.entites.Ville;
@@ -29,12 +26,9 @@ public class IntegrationRecensement {
     EntityManager em = emf.createEntityManager();
     EntityTransaction transaction = em.getTransaction();
 
-    RegionDAO regionDAO = new RegionDAO(em);
-    RegionService regionService = new RegionService(regionDAO);
-    DepartementDAO departementDAO = new DepartementDAO(em);
-    DepartementService departementService = new DepartementService(departementDAO);
-    VilleDAO villeDAO = new VilleDAO(em);
-    VilleService villeService = new VilleService(villeDAO);
+    RegionService regionService = new RegionService(em);
+    DepartementService departementService = new DepartementService(em);
+    VilleService villeService = new VilleService(em);
 
     lignes.removeFirst();
 

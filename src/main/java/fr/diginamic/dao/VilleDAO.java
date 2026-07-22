@@ -95,7 +95,7 @@ public class VilleDAO {
    * @param borneMax population maximale incluse
    * @return liste des villes correspondant au critère de population
    */
-  public List<Ville> findByPopulationByDepartementWithLimits(String codeDpt, int borneMin, int borneMax) {
+  public List<Ville> findByPopulationByDepartementWithinLimits(String codeDpt, int borneMin, int borneMax) {
     TypedQuery<Ville> query = em.createQuery("SELECT v FROM Ville v " +
             "JOIN v.departement d " +
             "WHERE d.codeDepartement = :code " +
@@ -116,7 +116,7 @@ public class VilleDAO {
    * @param borneMax population maximale incluse
    * @return liste des villes correspondant au critère de population
    */
-  public List<Ville> findByPopulationByRegionWithLimits(int code, int borneMin, int borneMax) {
+  public List<Ville> findByPopulationByRegionWithinLimits(int code, int borneMin, int borneMax) {
     TypedQuery<Ville> query = em.createQuery("SELECT v FROM Ville v " +
             "JOIN v.departement d " +
             "JOIN d.region r " +
@@ -136,7 +136,7 @@ public class VilleDAO {
    * @param borneMax population maximale incluse
    * @return liste des villes correspondant au critère de population
    */
-  public List<Ville> findByPopulationWithLimits(int borneMin, int borneMax) {
+  public List<Ville> findByPopulationWithinLimits(int borneMin, int borneMax) {
     TypedQuery<Ville> query = em.createQuery("SELECT v FROM Ville v " +
             "WHERE v.populationTotale BETWEEN :min AND :max", Ville.class);
     query.setParameter("min", borneMin);
